@@ -22,7 +22,7 @@ fileprivate extension TypeWrapping where Self: ~Copyable {
 fileprivate typealias TypeWrappingType = any (TypeWrapping & ~Copyable).Type
 #endif
 
-// We detect optionals seperately, so we need to make them "transparent".
+// We detect optionals separately, so we need to make them "transparent".
 #if compiler(>=6.4)
 extension Optional: TypeWrapping where Wrapped: TypeWrapping, Wrapped: ~Copyable, Wrapped: ~Escapable {}
 #else
